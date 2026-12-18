@@ -307,3 +307,255 @@ footer {
     height: 3rem;
   }
 }
+
+/* ==========================================================================
+   SECCIÓN DE CATÁLOGO Y TARJETAS DE VIDEOJUEGOS
+   ========================================================================== */
+.catalogo-gamestore {
+  background: radial-gradient(
+    circle at top center,
+    rgba(124, 58, 237, 0.12) 0%,
+    rgba(11, 14, 23, 0) 55%
+  );
+}
+
+.section-kicker {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--gs-cyan);
+  background-color: rgba(6, 182, 212, 0.12);
+  border: 1px solid rgba(6, 182, 212, 0.3);
+  border-radius: 999px;
+  padding: 0.3rem 0.9rem;
+}
+
+.section-title {
+  font-size: clamp(1.75rem, 3vw, 2.45rem);
+  font-weight: 800;
+  color: var(--gs-text-primary);
+}
+
+.section-subtitle {
+  color: var(--gs-text-muted);
+  max-width: 620px;
+  font-size: 1rem;
+}
+
+/* Tarjeta gamer con altura uniforme (h-100) */
+.game-card {
+  background-color: var(--gs-bg-surface);
+  border: 1px solid var(--gs-border-subtle);
+  border-radius: 1rem;
+  overflow: hidden;
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.35);
+  transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.game-card:hover {
+  transform: translateY(-6px);
+  border-color: rgba(124, 58, 237, 0.7);
+  box-shadow: 0 18px 36px rgba(0, 0, 0, 0.55), 0 0 22px var(--gs-glow-purple);
+}
+
+/* Contenedor de imagen con relación de aspecto uniforme */
+.game-card-img-wrap {
+  overflow: hidden;
+  background-color: #090c14;
+}
+
+.game-card-img {
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+  object-position: center;
+  transition: transform 0.35s ease;
+}
+
+.game-card:hover .game-card-img {
+  transform: scale(1.05);
+}
+
+.game-card .card-body {
+  padding: 1.25rem;
+}
+
+/* Badges diferenciados por color: Plataforma (azul/cian) y Género (morado) */
+.badge-plataforma {
+  background-color: rgba(6, 182, 212, 0.18);
+  color: #67e8f9;
+  border: 1px solid rgba(6, 182, 212, 0.45);
+  font-weight: 600;
+  font-size: 0.76rem;
+  padding: 0.42em 0.75em;
+  border-radius: 0.45rem;
+}
+
+.badge-genero {
+  background-color: rgba(124, 58, 237, 0.24);
+  color: #ddd6fe;
+  border: 1px solid rgba(167, 139, 250, 0.45);
+  font-weight: 600;
+  font-size: 0.76rem;
+  padding: 0.42em 0.75em;
+  border-radius: 0.45rem;
+}
+
+.game-card-title {
+  color: var(--gs-text-primary);
+  font-weight: 700;
+  line-height: 1.3;
+  margin-bottom: 0.55rem;
+}
+
+/* Descripción equilibrada de 2 líneas */
+.game-card-desc {
+  color: var(--gs-text-secondary);
+  font-size: 0.92rem;
+  line-height: 1.5;
+  margin-bottom: 1rem;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* Pie interno de tarjeta alineado al fondo con mt-auto */
+.game-card-footer {
+  border-top: 1px solid rgba(148, 163, 184, 0.14);
+}
+
+.game-price {
+  font-size: 1.38rem;
+  font-weight: 800;
+  color: #ffffff;
+  letter-spacing: -0.01em;
+}
+
+/* Botón Comprar con acento gamer morado-azul */
+.btn-comprar {
+  background: linear-gradient(135deg, var(--gs-purple), var(--gs-blue));
+  border: 1px solid rgba(167, 139, 250, 0.35);
+  color: #ffffff;
+  font-weight: 600;
+  padding: 0.52rem 1.15rem;
+  border-radius: 0.6rem;
+  box-shadow: 0 6px 16px rgba(124, 58, 237, 0.3);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+}
+
+.btn-comprar:hover,
+.btn-comprar:focus {
+  color: #ffffff;
+  filter: brightness(1.08);
+  transform: translateY(-1px);
+  box-shadow: 0 8px 20px rgba(59, 130, 246, 0.4);
+}
+
+/* Garantiza que el estado temporal btn-success de Bootstrap luzca limpio y uniforme */
+.btn-success.btn-comprar-estado {
+  font-weight: 600;
+  padding: 0.52rem 1.15rem;
+  border-radius: 0.6rem;
+  opacity: 0.96;
+}
+
+/* ==========================================================================
+   FOOTER (3 columnas en escritorio, apiladas en móvil)
+   ========================================================================== */
+.footer-gamestore {
+  position: relative;
+  background-color: var(--gs-bg-footer);
+  color: var(--gs-text-secondary);
+  border-top: 2px solid transparent;
+  background-image:
+    linear-gradient(var(--gs-bg-footer), var(--gs-bg-footer)),
+    linear-gradient(90deg, var(--gs-purple), var(--gs-blue), var(--gs-cyan));
+  background-origin: border-box;
+  background-clip: padding-box, border-box;
+}
+
+.footer-heading {
+  color: var(--gs-text-primary);
+  font-weight: 700;
+  position: relative;
+  padding-bottom: 0.55rem;
+}
+
+.footer-heading::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 2.5rem;
+  height: 3px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--gs-purple), var(--gs-cyan));
+}
+
+.footer-text {
+  color: var(--gs-text-muted);
+  font-size: 0.93rem;
+  line-height: 1.6;
+}
+
+.footer-contact-list li {
+  color: var(--gs-text-secondary);
+  font-size: 0.92rem;
+  margin-bottom: 0.55rem;
+  display: flex;
+  align-items: flex-start;
+}
+
+.footer-links li {
+  margin-bottom: 0.5rem;
+}
+
+.footer-links a {
+  color: var(--gs-text-secondary);
+  text-decoration: none;
+  font-size: 0.94rem;
+  transition: color 0.2s ease, padding-left 0.2s ease;
+}
+
+.footer-links a:hover,
+.footer-links a:focus {
+  color: var(--gs-cyan);
+  padding-left: 0.25rem;
+}
+
+/* Botones de redes sociales */
+.social-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.6rem;
+  height: 2.6rem;
+  border-radius: 0.65rem;
+  background-color: var(--gs-bg-surface);
+  border: 1px solid var(--gs-border-subtle);
+  color: var(--gs-text-primary);
+  font-size: 1.15rem;
+  text-decoration: none;
+  transition: transform 0.2s ease, background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.social-link:hover,
+.social-link:focus {
+  color: #ffffff;
+  background: linear-gradient(135deg, var(--gs-purple), var(--gs-blue));
+  border-color: var(--gs-cyan);
+  transform: translateY(-3px);
+  box-shadow: 0 8px 18px var(--gs-glow-purple);
+}
+
+.footer-bottom {
+  background-color: rgba(0, 0, 0, 0.35);
+  border-top: 1px solid rgba(148, 163, 184, 0.12);
+}
+
+.footer-copy {
+  color: var(--gs-text-muted);
+}
