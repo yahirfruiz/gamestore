@@ -171,7 +171,7 @@ footer {
 .carousel-img {
   height: 380px;
   object-fit: cover;
-  object-position: center;
+  object-position: center 25%;
 }
 
 /* Degradado oscuro sobre la imagen para garantizar legibilidad del texto */
